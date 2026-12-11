@@ -1,7 +1,9 @@
-# Skróty NVDA – Lekcje i Quiz
+# Quiz skróty klawiaturowe
 
-Strona do nauki skrótów klawiszowych czytnika ekranu NVDA oraz systemu Windows.
-Jest przygotowana przede wszystkim dla osób niewidomych, które korzystają z NVDA.
+Strona do nauki skrótów klawiaturowych: systemu Windows, programów Word i Excel
+oraz czytnika ekranu NVDA. Jest dla każdego, kto chce szybciej pracować z klawiaturą.
+Całą stronę da się obsłużyć samą klawiaturą i z czytnikiem ekranu NVDA,
+więc dobrze sprawdzi się także u osób niewidomych.
 
 Projekt powstaje na potrzeby serii na kanale YouTube „Janusz Parzyszek cyfrowo”.
 
