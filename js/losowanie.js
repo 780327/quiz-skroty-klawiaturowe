@@ -65,29 +65,45 @@ function zbudujPytanie(wpis, pula, uklad, typ) {
     tresc: tresc,
     odpowiedzi: odpowiedzi,
     poprawna: odpowiedzi.indexOf(poprawnyTekst),
-    kategoria: wpis.kategoria
+    kategoria: wpis.kategoria,
+    poziom: wpis.poziom
   };
 }
 
-// Przygotowuje całą grę: listę pytań w losowej kolejności.
+// Przygotowuje całą grę: listę pytań od łatwych do trudnych.
 // pula to skróty już przefiltrowane po kategorii i układzie.
 function przygotujGre(pula, uklad) {
   // Pomijamy wpisy do sprawdzenia.
   const pewne = pula.filter(function (wpis) { return !wpis.do_sprawdzenia; });
-  const pytania = [];
 
-  tasuj(pewne).forEach(function (wpis) {
-    if (pytania.length >= ILE_PYTAN) {
-      return;
-    }
-    // Typ pytania losujemy jak rzut monetą.
-    const typ = Math.random() < 0.5 ? 'co-robi' : 'ktory-skrot';
-    const pytanie = zbudujPytanie(wpis, pewne, uklad, typ);
-    // Pytanie ma sens tylko wtedy, gdy są wszystkie 3 odpowiedzi.
-    if (pytanie.odpowiedzi.length === ILE_ODPOWIEDZI) {
-      pytania.push(pytanie);
-    }
+  // Krok 1: dzielimy skróty na trzy kupki według poziomu (1, 2, 3)
+  // i każdą kupkę tasujemy osobno.
+  const kupki = [1, 2, 3].map(function (poziom) {
+    return tasuj(pewne.filter(function (wpis) { return wpis.poziom === poziom; }));
   });
 
+  // Krok 2: bierzemy po jednym skrócie z każdej kupki po kolei,
+  // jak przy rozdawaniu kart. Dzięki temu w grze są pytania z każdego poziomu.
+  const pytania = [];
+  while (pytania.length < ILE_PYTAN && kupki.some(function (k) { return k.length > 0; })) {
+    kupki.forEach(function (kupka) {
+      if (pytania.length >= ILE_PYTAN || kupka.length === 0) {
+        return;
+      }
+      const wpis = kupka.shift();
+      // Typ pytania losujemy jak rzut monetą.
+      const typ = Math.random() < 0.5 ? 'co-robi' : 'ktory-skrot';
+      const pytanie = zbudujPytanie(wpis, pewne, uklad, typ);
+      // Pytanie ma sens tylko wtedy, gdy są wszystkie 3 odpowiedzi.
+      if (pytanie.odpowiedzi.length === ILE_ODPOWIEDZI) {
+        pytania.push(pytanie);
+      }
+    });
+  }
+
+  // Krok 3: układamy pytania od najłatwiejszych do najtrudniejszych.
+  // sort() w JavaScripcie jest stabilny, więc w obrębie jednego poziomu
+  // zostaje losowa kolejność z tasowania.
+  pytania.sort(function (a, b) { return a.poziom - b.poziom; });
   return pytania;
 }
