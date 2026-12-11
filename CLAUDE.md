@@ -52,12 +52,15 @@ Lekcja i quiz korzystają z tego samego pliku. Każdy skrót to jeden obiekt:
   "skrot_laptop": null,
   "akcja": "Otwiera listę elementów",
   "wyjasnienie": "Dłuższy opis do lekcji: kiedy i po co używać tego skrótu.",
+  "poziom": 2,
   "do_sprawdzenia": false
 }
 ```
 - `kategoria`: np. „NVDA – ogólne”, „NVDA – Word”, „NVDA – Excel”, „NVDA – przeglądarka”, „Windows”.
-- `uklad`: `"desktop"`, `"laptop"` lub `"oba"`.
+- `uklad`: `"desktop"`, `"laptop"` lub `"oba"`. Na ekranie układ `desktop` nazywa się „Komputer”.
 - `skrot_laptop`: osobny skrót dla układu laptopowego NVDA, jeśli różni się od desktopowego.
+- `wyjasnienie`: prostym językiem, dla osoby początkującej; trudne słowa krótko wyjaśnione.
+- `poziom`: trudność w quizie – `1` łatwy, `2` średni, `3` trudny.
 
 ## Zakładka 1 – Lekcja
 - Wybór kategorii i przełącznik układu: Desktop / Laptop.
@@ -68,7 +71,8 @@ Lekcja i quiz korzystają z tego samego pliku. Każdy skrót to jeden obiekt:
 - Gracz wybiera kategorię (lub „Wszystkie”) i układ klawiatury.
 - Każde pytanie ma **3 odpowiedzi**, z których jedna jest poprawna.
 - **Losowanie przy każdej grze:**
-  - kolejność pytań jest tasowana algorytmem Fishera–Yatesa,
+  - pytania idą od łatwych do trudnych: po jednym skrócie na zmianę z poziomów 1, 2 i 3,
+    potem sortowanie po poziomie; w obrębie poziomu kolejność tasuje algorytm Fishera–Yatesa,
   - pozycja poprawnej odpowiedzi jest losowa,
   - błędne odpowiedzi są losowane z innych skrótów **z tej samej kategorii**.
 - Dwa typy pytań, losowane:

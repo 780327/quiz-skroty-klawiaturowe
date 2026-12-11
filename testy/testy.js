@@ -87,5 +87,21 @@ sprawdz('pomija wpisy do_sprawdzenia', pytaniaTestowe.every(function (p) {
     !p.odpowiedzi.includes(zDoSprawdzenia[0].skrot);
 }));
 
+// Test 6: każdy skrót ma poziom trudności 1, 2 albo 3.
+skroty.forEach(function (w) {
+  sprawdz('poziom 1, 2 albo 3: ' + w.id, [1, 2, 3].includes(w.poziom));
+});
+
+// Test 7: pytania idą od łatwych do trudnych, a w kategorii "Wszystkie"
+// w każdej grze są pytania ze wszystkich trzech poziomów.
+const pulaWszystkie = kontekst.filtrujSkroty(skroty, 'Wszystkie', 'desktop');
+for (let gra = 0; gra < 200; gra++) {
+  const poziomy = kontekst.przygotujGre(pulaWszystkie, 'desktop').map(function (p) { return p.poziom; });
+  sprawdz('poziomy nie maleją: ' + poziomy.join(','),
+    poziomy.every(function (p, i) { return i === 0 || p >= poziomy[i - 1]; }));
+  sprawdz('są wszystkie poziomy: ' + poziomy.join(','),
+    [1, 2, 3].every(function (p) { return poziomy.includes(p); }));
+}
+
 console.log('Testy udane: ' + udane + ', nieudane: ' + nieudane + '.');
 process.exitCode = nieudane === 0 ? 0 : 1;
